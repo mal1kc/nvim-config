@@ -22,7 +22,7 @@ function ensure_installed_for_device_by_device_name(a, opts)
 
   if string.match(vim.fn.hostname(), "desktop") then
     -- Add specific tools for laptops
-    vim.notify("found matcing hostname for laptop adding mason packages")
+    vim.notify("found matcing hostname for desktop adding mason packages")
     for _, tool in ipairs({ "cpplint", "stylua", "clangd", "ruff", "zls" }) do
       table.insert(opts.ensure_installed, tool)
     end
