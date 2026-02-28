@@ -1,6 +1,15 @@
-function ensure_installed_for_device_by_device_name(a, opts)
+local function mason_pkgs_by_device_name(_, opts)
   if type(opts) ~= "table" then
     opts = {}
+  end
+
+  local generate_table_fo_device = function(packages, device_name)
+    if string.match(vim.fn.hostname(), device_name) then
+      vim.notify("found matcing hostname for " .. device_name .. "adding mason packages", vim.log.levels.INFO)
+      for _, tool in ipairs(packages) do
+        table.insert(opts.ensure_installed, tool)
+      end
+    end
   end
 
   -- Initialize if `ensure_installed` is not already a table
@@ -12,21 +21,8 @@ function ensure_installed_for_device_by_device_name(a, opts)
   --   table.insert(opts.ensure_installed, tool)
   -- end
 
-  if string.match(vim.fn.hostname(), "Laptop") then
-    -- Add specific tools for laptops
-    vim.notify("found matcing hostname for laptop adding mason packages")
-    for _, tool in ipairs({ "stylua", "shfmt", "clangd", "ruff", "zls", "nil" }) do
-      table.insert(opts.ensure_installed, tool)
-    end
-  end
-
-  if string.match(vim.fn.hostname(), "desktop") then
-    -- Add specific tools for laptops
-    vim.notify("found matcing hostname for desktop adding mason packages")
-    for _, tool in ipairs({ "cpplint", "stylua", "clangd", "ruff", "zls" }) do
-      table.insert(opts.ensure_installed, tool)
-    end
-  end
+  generate_table_fo_device({ "stylua", "shfmt", "clangd", "ruff", "zls", "nil" }, "laptop")
+  generate_table_fo_device({ "cpplint", "stylua", "clangd", "ruff", "zls" }, "desktop")
 
   return opts
 end
@@ -34,5 +30,5 @@ end
 return {
   "mason-org/mason.nvim",
   ---@class MasonSettings
-  opts = ensure_installed_for_device_by_device_name(_, { ensure_installed = {} }),
+  opts = mason_pkgs_by_device_name(_, { ensure_installed = {} }),
 }
