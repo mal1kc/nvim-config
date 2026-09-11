@@ -21,8 +21,23 @@ local function mason_pkgs_by_device_name(_, opts)
   --   table.insert(opts.ensure_installed, tool)
   -- end
 
-  generate_table_fo_device({ "stylua", "shfmt", "clangd", "ruff", "zls", "nil" }, "laptop")
-  generate_table_fo_device({ "cpplint", "stylua", "clangd", "ruff", "zls" }, "desktop")
+  generate_table_fo_device({
+    "clangd",
+    "cpplint",
+    "nil",
+    "ruff",
+    "shfmt",
+    "stylua",
+    "zls",
+  }, "laptop")
+
+  generate_table_fo_device({
+    "clangd",
+    "cpplint",
+    "ruff",
+    "stylua",
+    "zls",
+  }, "desktop")
 
   return opts
 end
