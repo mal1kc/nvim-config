@@ -29,7 +29,7 @@ map("v", "<leader>ct", function()
         if (!is_data[r]) {
           print lines[r]
         } else {
-          n = split(lines[r], fields, /[[:space:]]+/)
+          n = split(lines[r], fields)
           out = ""
           for (i = 1; i <= n; i++) {
             if (i == n) out = out fields[i]
@@ -48,3 +48,9 @@ map("v", "<leader>ct", function()
     vim.notify("Alignment failed", vim.log.levels.ERROR)
   end
 end, { desc = "Align Columns (preserve comments/blanks)" })
+
+-- Multiple cursors (built in since Neovim 0.13, see `:h multicursor`)
+map("n", "<C-n>", "1Q*", { desc = "Add cursor, go to next match" })
+map("n", "<leader>m", function()
+  vim.api.nvim_buf_clear_namespace(0, vim.api.nvim_create_namespace("nvim.multicursor"), 0, -1)
+end, { desc = "Clear multicursors" })
